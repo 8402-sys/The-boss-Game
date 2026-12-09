@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BOSS — Do the Job. Beat the Clock.</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game">
+    <div id="menu" class="screen">
+      <div class="menu-card">
+        <div class="eyebrow">A CHAOTIC MULTIPLAYER PARTY GAME</div>
+        <h1>THE <span>BOSS</span></h1>
+        <p class="tagline">DO THE JOB. BEAT THE CLOCK. SURVIVE THE CHAOS.</p>
+        <p class="intro">Your boss has one ridiculous job for you. Get the hotel ready before the VIP arrives. Move the furniture, deliver the luggage and try not to make things worse.</p>
+        <button id="startButton" class="primary">START SHIFT</button>
+        <div class="menu-note">FIRST PLAYABLE PROTOTYPE · HOTEL: VIP ARRIVAL</div>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="brand">THE <b>BOSS</b></div>
+        <div class="mission-pill">MISSION 01 <span>·</span> VIP ARRIVAL</div>
+        <div class="timer-box"><small>TIME LEFT</small><strong id="timer">04:00</strong></div>
+      </div>
+      <div class="objective-panel">
+        <div class="panel-label">YOUR OBJECTIVES</div>
+        <div id="objectives">
+          <div class="objective" data-objective="suitcase"><span class="check">○</span> Deliver the suitcase to the marked area</div>
+          <div class="objective" data-objective="lamp"><span class="check">○</span> Move the lamp into the marked area</div>
+          <div class="objective" data-objective="box"><span class="check">○</span> Move the supply box into the marked area</div>
+        </div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <div id="progressText" class="progress-text">0 / 3 TASKS COMPLETE</div>
+      </div>
+      <div class="controls-hint"><b>WASD</b> Move <i>·</i> <b>MOUSE</b> Look <i>·</i> <b>E</b> Pick up / Drop <i>·</i> <b>SHIFT</b> Run</div>
+      <div id="toast" class="toast">Find the suitcase!</div>
+    </div>
+
+    <div id="endScreen" class="screen hidden">
+      <div class="menu-card result-card">
+        <div class="eyebrow" id="resultEyebrow">SHIFT COMPLETE</div>
+        <h2 id="resultTitle">GOOD WORK!</h2>
+        <p id="resultMessage">The VIP is impressed. Your boss is almost happy.</p>
+        <div id="finalScore" class="final-score">0 / 3 OBJECTIVES</div>
+        <button id="retryButton" class="primary">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <div id="crosshair">+</div>
+    <div id="interaction" class="interaction hidden">E · PICK UP</div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
